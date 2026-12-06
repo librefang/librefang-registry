@@ -1,0 +1,45 @@
+id = "giky-catalog-review"
+name = "Giky API Catalog Review"
+description = "Inspect and compare recorded media model rates in two local Giky API catalog snapshots."
+category = "data"
+icon = "lucide:clipboard-list"
+tags = ["media", "catalog", "pricing"]
+setup_instructions = """
+1. Download the unsigned v0.1.0 Giky Catalog Review archive from https://github.com/shisan12323/giky-api-desktop-catalog-review/releases/tag/v0.1.0 and extract it to a local folder. Node.js must be on PATH.
+2. Set GIKY_REVIEW_ENTRY to the absolute path to the extracted server/index.mjs. Set GIKY_REVIEW_PREVIOUS and GIKY_REVIEW_CURRENT to the two saved catalog JSON files, using absolute paths.
+3. Add this catalog entry and attach it to your chosen agent. Try inspect_catalog_model and compare_catalog_model with an exact model slug. The publisher repository includes synthetic test files.
+4. Saved rates can change. Refer to https://gikyapi.com/docs/ before approving a current estimate.
+
+The server reads only the two selected local files. It needs no Giky API credentials and performs no media generation.
+"""
+
+[transport]
+type = "stdio"
+command = "node"
+args = [
+    "--input-type=module",
+    "-e",
+    "import { isAbsolute } from 'node:path'; import { pathToFileURL } from 'node:url'; const entry = process.env.GIKY_REVIEW_ENTRY; if (!entry || !isAbsolute(entry)) throw new Error('Set GIKY_REVIEW_ENTRY to the absolute path to the extracted server/index.mjs.'); await import(pathToFileURL(entry).href);",
+]
+
+[[required_env]]
+name = "GIKY_REVIEW_ENTRY"
+label = "Local server entry"
+help = "Absolute path to server/index.mjs from the extracted publisher archive."
+is_secret = false
+
+[[required_env]]
+name = "GIKY_REVIEW_PREVIOUS"
+label = "Older catalog JSON"
+help = "Absolute path to the older saved Giky API catalog snapshot."
+is_secret = false
+
+[[required_env]]
+name = "GIKY_REVIEW_CURRENT"
+label = "Newer catalog JSON"
+help = "Absolute path to the newer saved Giky API catalog snapshot."
+is_secret = false
+
+[i18n.zh]
+name = "Giky API 目录报价核对"
+description = "比较两份本地 Giky API 目录快照中同一模型的价格和单列的图片输入费。"
