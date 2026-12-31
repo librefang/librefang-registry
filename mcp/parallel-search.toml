@@ -1,0 +1,58 @@
+id = "parallel-search"
+name = "Parallel Search"
+description = "Search the web and fetch page content through Parallel without an API key."
+category = "ai"
+icon = "lucide:search"
+tags = ["search", "web", "fetch", "parallel"]
+
+setup_instructions = """
+1. Install Node.js 22 or later with npm and make sure npx is on your PATH.
+2. Run `librefang mcp add parallel-search`. No API key is required. Anonymous requests are rate limited.
+3. Ask your agent to use Parallel Search to search the web or fetch a public page.
+
+Parallel receives your search queries, objectives, and requested URLs. Do not include sensitive information.
+"""
+
+[transport]
+type = "stdio"
+command = "npx"
+args = [
+  "-y",
+  "mcp-remote@0.21.1",
+  "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch",
+  "--transport",
+  "http-only",
+  "--no-oauth",
+]
+
+[health_check]
+interval_secs = 60
+unhealthy_threshold = 3
+
+[i18n.zh]
+name = "Parallel Search"
+description = "通过 Parallel 搜索网页并获取页面内容，无需 API 密钥。"
+
+[i18n.zh-TW]
+name = "Parallel Search"
+description = "透過 Parallel 搜尋網頁並擷取頁面內容，無需 API 金鑰。"
+
+[i18n.ja]
+name = "Parallel Search"
+description = "API キーなしで Parallel を使ってウェブを検索し、ページの内容を取得できます。"
+
+[i18n.ko]
+name = "Parallel Search"
+description = "API 키 없이 Parallel로 웹을 검색하고 페이지 내용을 가져옵니다."
+
+[i18n.de]
+name = "Parallel Search"
+description = "Mit Parallel ohne API-Schlüssel das Web durchsuchen und Seiteninhalte abrufen."
+
+[i18n.es]
+name = "Parallel Search"
+description = "Busca en la web y obtén el contenido de páginas con Parallel sin una clave de API."
+
+[i18n.fr]
+name = "Parallel Search"
+description = "Recherchez sur le Web et récupérez le contenu des pages avec Parallel sans clé API."
