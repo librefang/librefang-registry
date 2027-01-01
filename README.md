@@ -10,7 +10,7 @@ This repository is the **single source of truth** for all installable content de
 |------|------:|-------------|
 | [Hands](#hands) | 14 | User-facing "apps" — agent + tools + settings + dashboard |
 | [Agents](#agents) | 32 | Autonomous agent definitions with model config and tools |
-| [MCP Servers](#mcp-servers) | 25 | MCP server connections (GitHub, Slack, DBs, etc.) |
+| [MCP Servers](#mcp-servers) | 34 | MCP server connections (GitHub, Slack, DBs, etc.) |
 | [Providers](#providers) | 46 | LLM provider & model metadata with pricing |
 | [Models](#providers) | 232 | Individual model definitions across all providers |
 | [Aliases](#aliases) | 70 | Short names mapped to canonical model IDs |
@@ -40,7 +40,7 @@ librefang-registry/
 ├── mcp/                   # MCP server templates
 │   ├── github.toml
 │   ├── slack.toml
-│   └── ...                (25 MCP servers)
+│   └── ...                (34 MCP servers)
 ├── providers/             # LLM provider & model metadata
 │   ├── anthropic.toml
 │   ├── openai.toml
@@ -180,16 +180,16 @@ name = "GITHUB_PERSONAL_ACCESS_TOKEN"
 is_secret = true
 ```
 
-**25 MCP servers across 6 categories:**
+**34 MCP servers across 6 categories:**
 
 | Category | MCP Servers |
 |----------|-------------|
-| DevTools | bitbucket, github, gitlab, jira, linear, sentry |
-| Data | elasticsearch, mongodb, postgresql, redis, sqlite |
-| Productivity | dropbox, gmail, google-calendar, google-drive, notion, todoist |
-| Communication | discord, slack, teams |
-| Cloud | aws, azure, gcp |
-| AI Search | brave-search, exa-search |
+| DevTools | bitbucket, fetch, filesystem, git, github, gitlab, jira, linear, puppeteer, sentry |
+| Data | elasticsearch, google-maps, mongodb, postgresql, redis, sqlite-mcp |
+| Productivity | dropbox, gmail, google-calendar, google-drive, notion, time, todoist |
+| Communication | discord-mcp, slack, teams-mcp |
+| Cloud | aws, azure-mcp, gcp-mcp |
+| AI | brave-search, exa-search, memory, parallel-search, sequential-thinking |
 
 ### Providers
 
@@ -258,15 +258,17 @@ See also [docs/content-guide.md](docs/content-guide.md) for naming conventions a
 ### Install from Registry
 
 ```bash
-# Update all registry content
-librefang catalog update
+# List available MCP servers
+librefang mcp catalog
 
 # Install a specific hand
 librefang hand install browser
 
-# Install a specific MCP server
-librefang mcp install github
+# Find the GitHub MCP server
+librefang mcp catalog github
 ```
+
+See [Installing an MCP Server](mcp/README.md#installing-an-mcp-server) for an example that requires no API key.
 
 ### Custom Local Content
 

@@ -51,28 +51,19 @@ description = "通过官方 MCP 服务器访问 GitHub 仓库、Issue、Pull Req
 
 ## Installing an MCP Server
 
+Run `librefang mcp catalog` to list the templates in your local catalog. Use `librefang mcp add <id>` to add a server to `config.toml`. Check the credentials column below first. For example, GitHub requires `GITHUB_PERSONAL_ACCESS_TOKEN`.
+
+With Node.js 22 or later and npm, you can try [Parallel Search](parallel-search.toml) without an API key. Parallel receives your queries, objectives, and requested URLs. Anonymous requests have rate limits.
+
 ```bash
-# List all available MCP servers
-librefang catalog mcp
-
-# Install an MCP server and attach it to an agent
-librefang mcp install github
-librefang mcp attach github --agent coder
-
-# Or specify the agent when installing
-librefang mcp install github --agent coder
-
-# Set required credentials
-librefang config set-env GITHUB_PERSONAL_ACCESS_TOKEN ghp_xxx
-
-# List attached MCP servers for an agent
-librefang mcp list --agent coder
-
-# Remove an MCP server from an agent
-librefang mcp detach github --agent coder
+librefang mcp catalog parallel-search
+librefang mcp add parallel-search
+librefang mcp list
 ```
 
-## All MCP Servers (33 total)
+Ask your agent to search the web and fetch a public page. To remove the server, run `librefang mcp remove parallel-search`.
+
+## All MCP Servers (34 total)
 
 ### Development Tools (devtools)
 
@@ -135,6 +126,7 @@ librefang mcp detach github --agent coder
 | brave-search | Brave Search | stdio (npx) | `BRAVE_API_KEY` | Perform web searches using the Brave Search API |
 | exa-search | Exa Search | stdio (npx) | `EXA_API_KEY` | AI-powered neural search and web content retrieval |
 | memory | Memory | stdio (npx) | none | Persistent knowledge graph for facts and relationships across sessions |
+| parallel-search | Parallel Search | stdio (npx) | none | Search the web and fetch public pages |
 | sequential-thinking | Sequential Thinking | stdio (npx) | none | Structured multi-step reasoning with revisable thought chains |
 
 ## Adding a New MCP Server
