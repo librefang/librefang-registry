@@ -1,0 +1,66 @@
+id = "worker-planner"
+name = "Worker Planner"
+description = "Decide whether a slow report needs a background worker and compare how many jobs finish on time."
+category = "devtools"
+icon = "lucide:timer"
+tags = ["background-jobs", "queues", "python", "typescript", "deadlines"]
+
+setup_instructions = """
+1. Use npm 11 with Node.js 24.24+ on 24.x or 26.15.1+ on 26.x. Make sure LibreFang can find npx.
+2. Review @primitivesystemsdev/first-worker@0.90.0. In a trusted empty directory, use the same account and npm cache as LibreFang to download and run the planning example once.
+
+   npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.90.0 --where --demo python
+
+3. Expect local_worker. Then run `librefang mcp add worker-planner`. The server starts from the npm cache with --offline. It needs no API key and starts no jobs.
+4. Try this prompt with synthetic facts. Your model provider may see the conversation and tool replies.
+
+   Should a Python report that must outlive the request get its own worker? Call mcp_worker_planner_choose_worker_placement with
+   {"mayRunInRequest":false,"existingQueueMeetsDeadline":false,"mayRunInBrowser":false,"sharedPrivateDisk":true,"calculation":"other","jobSize":"small","data":"non_sensitive","exampleFor":"python_function"}
+   Call it again changing only existingQueueMeetsDeadline to true. Explain the difference. Do not run any commands or read files.
+
+Expect a local worker on shared private, persistent disk in the first case. In the second, keep the queue that already meets the deadline.
+"""
+
+[transport]
+type = "stdio"
+command = "npx"
+args = [
+  "--offline",
+  "--workspaces=false",
+  "--ignore-scripts",
+  "--yes",
+  "@primitivesystemsdev/first-worker@0.90.0",
+  "--mcp",
+]
+
+[health_check]
+interval_secs = 60
+unhealthy_threshold = 3
+
+[i18n.zh]
+name = "Worker Planner"
+description = "判断耗时的报表是否需要后台工作进程，并比较不同配置下能按时完成的任务数。"
+
+[i18n.zh-TW]
+name = "Worker Planner"
+description = "判斷耗時的報表是否需要背景工作程序，並比較不同設定下能準時完成的工作數。"
+
+[i18n.ja]
+name = "Worker Planner"
+description = "時間のかかるレポート生成にバックグラウンドワーカーが必要かを判断し、期限内に完了するジョブ数を比較します。"
+
+[i18n.ko]
+name = "Worker Planner"
+description = "오래 걸리는 보고서 생성에 백그라운드 워커가 필요한지 판단하고 기한 내에 완료되는 작업 수를 비교합니다."
+
+[i18n.de]
+name = "Worker Planner"
+description = "Prüfe, ob ein aufwendiger Bericht einen Hintergrundprozess braucht, und vergleiche, wie viele Aufträge rechtzeitig fertig werden."
+
+[i18n.es]
+name = "Worker Planner"
+description = "Decide si un informe lento necesita un proceso en segundo plano y compara cuántas tareas terminan a tiempo."
+
+[i18n.fr]
+name = "Worker Planner"
+description = "Déterminez si un rapport long à produire nécessite un traitement en arrière-plan et comparez le nombre de tâches terminées à temps."
