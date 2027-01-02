@@ -1,0 +1,43 @@
+# MartLLM — https://martllm.com/?ref=agent:librefang
+# Chat Completions (OpenAI-compatible): https://martllm.com/docs?ref=agent:librefang
+# Routes checked against https://api.martllm.com/v1/models on 2027-01-02.
+# Costs are USD per million tokens as listed there that day; they can change.
+
+[provider]
+id = "martllm"
+display_name = "MartLLM"
+api_key_env = "MARTLLM_API_KEY"
+base_url = "https://api.martllm.com/v1"
+key_required = true
+
+# https://martllm.com/models/z-ai/glm-5.3
+[[models]]
+id = "z-ai/glm-5.3"
+display_name = "GLM 5.3 (MartLLM)"
+tier = "smart"
+context_window = 1000000
+max_output_tokens = 131072
+input_cost_per_m = 0.079
+output_cost_per_m = 0.248
+supports_tools = true
+supports_vision = false
+supports_streaming = true
+supports_thinking = true
+aliases = []
+last_verified = "2027-01-02"
+
+# https://martllm.com/models/qwen/qwen3.6-plus
+[[models]]
+id = "qwen/qwen3.6-plus"
+display_name = "Qwen 3.6 Plus (MartLLM)"
+tier = "balanced"
+context_window = 1000000
+max_output_tokens = 64000
+input_cost_per_m = 0.25
+output_cost_per_m = 1.5
+supports_tools = true
+supports_vision = true
+supports_streaming = true
+supports_thinking = true
+aliases = []
+last_verified = "2027-01-02"
