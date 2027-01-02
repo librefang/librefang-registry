@@ -1,0 +1,41 @@
+# Infron — https://infron.ai
+# Chat Completions: https://infron.ai/docs/frameworks-and-integrations/openai-sdk
+# Standard routes checked against https://llm.onerouter.pro/v1/models on 2027-01-01.
+# Costs are USD per million tokens before any account-specific discounts.
+
+[provider]
+id = "infron"
+display_name = "Infron"
+api_key_env = "INFRON_API_KEY"
+base_url = "https://llm.onerouter.pro/v1"
+key_required = true
+
+# https://infron.ai/models/qwen/qwen3-30b-a3b-instruct-2507
+[[models]]
+id = "qwen/qwen3-30b-a3b-instruct-2507"
+display_name = "Qwen3 30B A3B Instruct 2507 (Infron)"
+tier = "fast"
+context_window = 262144
+max_output_tokens = 32768
+input_cost_per_m = 0.1
+output_cost_per_m = 0.3
+supports_tools = false
+supports_vision = false
+supports_streaming = true
+aliases = []
+last_verified = "2027-01-01"
+
+# https://infron.ai/models/deepseek/deepseek-r1
+[[models]]
+id = "deepseek/deepseek-r1"
+display_name = "DeepSeek R1 (Infron)"
+tier = "smart"
+context_window = 163840
+max_output_tokens = 163840
+input_cost_per_m = 0.5
+output_cost_per_m = 2.15
+supports_tools = true
+supports_vision = false
+supports_streaming = true
+aliases = []
+last_verified = "2027-01-01"
